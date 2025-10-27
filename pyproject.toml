@@ -9,7 +9,11 @@ readme = "README.md"
 license = "Apache-2.0"
 keywords = ["speckle", "automate", "bim", "aec"]
 
-dependencies = ["specklepy==3.0.0"]
+dependencies = [
+    "pytest>=7.4.4",
+    "specklepy==3.0.11",
+    "trimesh>=4.9.0",
+]
 
 [project.optional-dependencies]
 dev = [
