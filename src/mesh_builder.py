@@ -1,5 +1,7 @@
 """3D mesh creation utilities using trimesh and conversion to Speckle meshes."""
 
+import uuid
+
 import numpy as np
 import trimesh
 from specklepy.objects.geometry import Mesh
@@ -110,13 +112,14 @@ def trimesh_to_speckle_mesh(mesh: trimesh.Trimesh, opacity: float, color: int) -
 
     # Convert faces: trimesh uses triangle faces [[v1,v2,v3], ...]
     faces = []
-    colors = []
     for face in mesh.faces:
         faces.append(3)  # Triangle has 3 vertices
         faces.extend([int(vertex) for vertex in face])
-        colors.append(color)  # One color per face
 
-    # Create Speckle mesh with colors
-    speckle_mesh = Mesh(vertices=vertices, faces=faces, colors=colors, units="mm")
+    # Create Speckle mesh without colors
+    speckle_mesh = Mesh(vertices=vertices, faces=faces, colors=[], units="mm")
+
+    # Set a unique applicationId for this mesh
+    speckle_mesh.applicationId = str(uuid.uuid4())
 
     return speckle_mesh
